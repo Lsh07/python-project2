@@ -1,9 +1,12 @@
+% !TeX program = xelatex
 % 深圳大学 Python 程序设计实验报告
 % 基于随附 SZU LaTeX 模板整理；请补全封面个人信息。
 \documentclass[a4paper,11pt]{article}
 \usepackage{fontspec}
 \usepackage{xeCJK}
-\setCJKmainfont{Noto Serif CJK SC}
+\IfFontExistsTF{Noto Serif CJK SC}
+  {\setCJKmainfont{Noto Serif CJK SC}}
+  {\setCJKmainfont{SimSun}}
 \usepackage{geometry}
 \geometry{left=2.15cm,right=2.15cm,top=2cm,bottom=2cm}
 \usepackage{graphicx}
@@ -73,7 +76,7 @@
 \end{figure}
 两种模型使用相同的特征、训练/验证划分和网格范围。区域图的背景颜色表示模型在该坐标位置预测的类别，散点表示真实观测；概率图分别显示模型属于 setosa、versicolor、virginica 的估计概率，各面板色标统一为 0 至 1。概率列按照模型的类别顺序与花种名称对应。
 
-花瓣特征能将 setosa 与另外两类明显分开。逻辑回归的区域边界整体平滑，随机森林的边界呈分段变化，反映线性模型和树集成模型不同的决策形式。versicolor 与 virginica 的花瓣测量范围存在重叠，因此边界附近会出现类别混杂和较低的分类置信度；概率面板比单一的类别区域更能显示这种不确定性。最终数值比较以运行 `main.py` 时打印的 45 个验证样本准确率为准，不能用训练样本上的拟合情况替代。
+花瓣特征能将 setosa 与另外两类明显分开。逻辑回归的区域边界整体平滑，随机森林的边界呈分段变化，反映线性模型和树集成模型不同的决策形式。versicolor 与 virginica 的花瓣测量范围存在重叠，因此边界附近会出现类别混杂和较低的分类置信度；概率面板比单一的类别区域更能显示这种不确定性。最终数值比较以运行 \texttt{main.py} 时打印的 45 个验证样本准确率为准，不能用训练样本上的拟合情况替代。
 
 \section{任务二、三：三维边界与概率}
 \begin{figure}[H]\centering
@@ -88,17 +91,17 @@
 \includefig{project2-visualization-student/project2-visualization-student/outputs/training_history.png}{0.8}
 \caption{扩展：随训练轮次变化的训练集与验证集准确率。}
 \end{figure}
-扩展部分新增脚本 `extension.py`：读取 `data/learning_history.csv` 中的 301 轮准确率记录，将训练曲线和验证曲线置于同一坐标轴，并标出最终验证准确率。这样可以直接观察学习过程、验证效果以及两条曲线之间的差距；该图使用随附记录，不会重新训练模型，也不把历史准确率误认为本实验二维模型的验证分数。提交前请根据实际分工补充本人贡献说明。
+扩展部分新增脚本 \texttt{extension.py}：读取 \texttt{data/learning\_history.csv} 中的 301 轮准确率记录，将训练曲线和验证曲线置于同一坐标轴，并标出最终验证准确率。这样可以直接观察学习过程、验证效果以及两条曲线之间的差距；该图使用随附记录，不会重新训练模型，也不把历史准确率误认为本实验二维模型的验证分数。提交前请根据实际分工补充本人贡献说明。
 
 本实验的可视化结果能解释模型如何划分特征空间，但图形本身不能证明模型对新数据的泛化能力，仍需结合留出集指标。三维视角受观察角度和投影遮挡影响，概率网格的密度也会影响图面的连续感。可进一步报告混淆矩阵与各类别召回率、对边界附近的样本作局部标注，并比较不同随机划分下的指标，以减少单次划分带来的偶然性。
 
 \section{运行方法与本人贡献}
-在项目目录安装 `requirements.txt` 中的依赖后，依次运行：
+在项目目录安装 \texttt{requirements.txt} 中的依赖后，依次运行：
 \begin{verbatim}
 python main.py --completed
 python extension.py
 \end{verbatim}
-核心脚本输出任务一至三的 6 张图；扩展脚本输出 `outputs/training_history.png`。项目实现内容包括二维类别区域、逐类概率图、三维决策平面与概率探针图，以及训练历史扩展。源代码、数据、运行依赖和图表输出路径均保留在项目目录中。本人贡献：\underline{\hspace{10cm}}（请据实际完成内容填写）。
+核心脚本输出任务一至三的 6 张图；扩展脚本输出 \texttt{outputs/training\_history.png}。项目实现内容包括二维类别区域、逐类概率图、三维决策平面与概率探针图，以及训练历史扩展。源代码、数据、运行依赖和图表输出路径均保留在项目目录中。本人贡献：\underline{\hspace{10cm}}（请据实际完成内容填写）。
 
 \newpage
 \begin{tikzpicture}[remember picture,overlay]
@@ -117,3 +120,4 @@ python extension.py
 \vfill
 \small 注：报告内容可按实验实际情况补充；教师批阅意见与成绩由指导教师填写。
 \end{document}
+
