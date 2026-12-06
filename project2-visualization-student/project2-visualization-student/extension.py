@@ -1,41 +1,25 @@
-"""Task 4 extension: visualize saved train/validation accuracy by epoch."""
-
-from pathlib import Path
-import argparse
-import csv
-
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=Path("outputs"))
-    args = parser.parse_args()
-    source = Path(__file__).parent / "data" / "learning_history.csv"
-    with source.open(encoding="utf-8-sig", newline="") as handle:
-        rows = list(csv.DictReader(handle))
-    epochs = [int(float(row["epoch"])) for row in rows]
-    train = [float(row["train_accuracy"]) for row in rows]
-    valid = [float(row["val_accuracy"]) for row in rows]
-
-    args.out.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(7.4, 4.4), layout="constrained")
-    ax.plot(epochs, train, color="#2878b5", lw=1.8, label="Training accuracy")
-    ax.plot(epochs, valid, color="#e07a24", lw=1.8, label="Validation accuracy")
-    ax.set(xlabel="Epoch", ylabel="Accuracy", title="Saved training history",
-           xlim=(min(epochs), max(epochs)), ylim=(0, 1.02))
-    ax.grid(alpha=0.25)
-    ax.legend(loc="lower right")
-    ax.annotate(f"Final validation: {valid[-1]:.3f}",
-                xy=(epochs[-1], valid[-1]), xytext=(-110, -24),
-                textcoords="offset points", arrowprops={"arrowstyle": "->"})
-    target = args.out / "training_history.png"
-    fig.savefig(target, dpi=180)
-    plt.close(fig)
-    print(f"SAVED {target}; epochs={len(epochs)}; final train={train[-1]:.3f}; final validation={valid[-1]:.3f}")
-
-
-if __name__ == "__main__":
-    main()
+YªçŠx³¬uç%j·Â+ar‰ì¶ë•ë_¢ºÞjË"‚v›•ëÚ®&›•ëˆˆ•\ÚÈ^[œÚ[ÛŽˆš\ÝX[^™HØ]™Y˜Z[‹Ý˜[Y][ÛˆXØÝ\˜XÞHžH\ØÚˆˆˆ‚‚™œ›ÛH]Xˆ[\Ü]š[\Ü\™Ü\œÙBš[\ÜÜÝ‚‚š[\ÜX]ÝX‚›X]ÝX‹\ÙJYÙÈŠBš[\ÜX]ÝX‹œ\Ý\È‚œœ˜Ô\˜[\Ë\]JÈ™›ÛœÚ^™HŽˆM˜^\Ë›X™[Ú^™HŽˆM˜^\Ë]\Ú^™HŽˆMKˆžXÚË›X™[Ú^™HŽˆL‹ž]XÚË›X™[Ú^™HŽˆL‹›YÙ[™™›ÛÚ^™HŽˆLŸJB‚‚™YˆXZ[Š
+N‚ˆ\œÙ\ˆH\™Ü\œÙK\™Ý[Y[\œÙ\Š
+Bˆ\œÙ\‹˜YØ\™Ý[Y[
+‹K[Ý]‹\OT]Y˜][T]
+›Ý]]ÈŠJBˆ\™ÜÈH\œÙ\‹œ\œÙWØ\™ÜÊ
+BˆÛÝ\˜ÙHH]
+×Ùš[W×ÊKœ\™[È™]HˆÈ›X\›š[™×Ú\ÝÜžK˜ÜÝˆ‚ˆÚ]ÛÝ\˜ÙK›Ü[Š[˜ÛÙ[™ÏH]‹N\ÚYÈ‹™]Û[™OHˆŠH\È[™N‚ˆ›ÝÜÈH\Ý
+ÜÝ‹‘XÝ™XY\Š[™JJBˆ\ØÚÈHÚ[
+›Ø]
+›ÝÖÈ™\ØÚ—JJH›Üˆ›ÝÈ[ˆ›ÝÜ×Bˆ˜Z[ˆHÙ›Ø]
+›ÝÖÈ˜Z[—ØXØÝ\˜XÞH—JH›Üˆ›ÝÈ[ˆ›ÝÜ×Bˆ˜[YHÙ›Ø]
+›ÝÖÈ˜[ØXØÝ\˜XÞH—JH›Üˆ›ÝÈ[ˆ›ÝÜ×B‚ˆ\™ÜË›Ý]›ZÙ\Š\™[ÏUYK^\ÝÛÚÏUYJBˆšYË^HœÝXœÝÊšYÜÚ^™OJË
+K^[Ý]H˜ÛÛœÝ˜Z[™YŠBˆ^œÝ
+\ØÚË˜Z[‹ÛÛÜHˆÌŽÎH‹ÏLKŽX™[H•˜Z[š[™ÈXØÝ\˜XÞHŠBˆ^œÝ
+\ØÚË˜[YÛÛÜHˆÙLØL‹ÏLKŽX™[H•˜[Y][ÛˆXØÝ\˜XÞHŠBˆ^œÙ]
+X™[H‘\ØÚ‹[X™[HXØÝ\˜XÞH‹]OH”Ø]™Y˜Z[š[™È\ÝÜžH‹ˆ[OJZ[Š\ØÚÊKX^
+\ØÚÊJK[[OJKŒŠJBˆ^™ÜšY
+[OLŒJBˆ^›YÙ[™
+ØÏH›ÝÙ\ˆšYÚŠBˆ™\ÝHX^
+˜[™ÙJ[Š˜[Y
+JKÙ^O]˜[Y—×ÙÙ]][W×ÊBˆ^œØØ]\ŠÙ\ØÚÖØ™\ÝWKÝ˜[YØ™\ÝWKÏLÍ‹ÛÛÜHˆÙLØL‹›Ü™\MJBˆ^˜[››Ý]Jˆ™\Ý˜[Y][ÛŽˆÝ˜[YØ™\ÝN‹ŒÙŸH
+\ØÚÙ\ØÚÖØ™\Ý_JH‹ˆOJ\ØÚÖØ™\ÝK˜[YØ™\ÝJK]^JMŠKˆ^ÛÛÜ™ÏH›Ù™œÙ]Ú[È‹OH˜Ù[\ˆ‹ˆ\œ›ÝÜ›ÜÏ^È˜\œ›ÝÜÝ[HŽˆ‹OˆŸJBˆ^˜[››Ý]Jˆ‘š[˜[˜[Y][ÛŽˆÝ˜[YËLWN‹ŒÙŸH‹ˆOJ\ØÚÖËLWK˜[YËLWJK]^JLLMŠKOHœšYÚ‹ˆ^ÛÛÜ™ÏH›Ù™œÙ]Ú[È‹\œ›ÝÜ›ÜÏ^È˜\œ›ÝÜÝ[HŽˆ‹OˆŸJBˆ\™Ù]H\™ÜË›Ý]È˜Z[š[™×Ú\ÝÜžKœ™È‚ˆšYËœØ]™YšYÊ\™Ù]OLN
+Bˆ˜ÛÜÙJšYÊBˆš[
+ˆ”ÐU‘QÝ\™Ù]NÈ\ØÚÏ^Û[Š\ØÚÊ_NÈš[˜[˜Z[^Ý˜Z[–ËLWN‹ŒÙŸNÈš[˜[˜[Y][Û^Ý˜[YËLWN‹ŒÙŸHŠB‚‚šYˆ×Û˜[YW×ÈOH—×ÛXZ[—×ÈŽ‚ˆXZ[Š
+B
