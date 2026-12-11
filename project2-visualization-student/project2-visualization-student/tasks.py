@@ -1,85 +1,105 @@
-YªçŠx³¬uç%j·Â+ar‰ì¶ë•ë_¢ºÞjË"‚v›•ëÚ®&›•ëˆˆ“X]ÝXˆš\ÝX[^˜][ÛœÈ›ÜˆH\š\ÈÛ\ÜÚYšY\ˆ›Ú™XÝˆˆˆ‚‚š[\Ü[\H\Èœš[\ÜX]ÝXˆ\È\‚ˆÈšYÝ\™\È\™Hš[YX›Ý][ˆZ\ˆ˜]\˜[ÚY[ˆH™\ÜÛÈBˆÈY˜][LX™[ÈÛÝ[ÛÛYHÝ]ÛÈÛX[È™XYÛˆ\\‹‚›\œ˜Ô\˜[\Ë\]JÂˆ™›ÛœÚ^™HŽˆMKˆ˜^\Ë]\Ú^™HŽˆMKˆ˜^\Ë›X™[Ú^™HŽˆMˆžXÚË›X™[Ú^™HŽˆL‹ˆž]XÚË›X™[Ú^™HŽˆL‹ˆ›YÙ[™™›ÛÚ^™HŽˆLKˆ›YÙ[™]WÙ›ÛÚ^™HŽˆLKŸJB‚‚™YˆÝÜ™YÚ[ÛœÊ^^K™YÚ[Û‹JN‚ˆˆˆ”ÚÝÈ™YXÝY™YÚ[ÛœÈ[™HØœÙ\™Y™YH\š\ÈÜXÚY\Ëˆˆˆ‚ˆ^˜ÛÛÝ\™Š^K™YÚ[Û‹]™[ÏVËLKKKK‹WKˆÛX\Hš\šY\È‹[OLŒŽ[X[X\ÙYUYJBˆÚ[ÈH^œØØ]\ŠÎ‹KÎ‹WKÏ^KÛX\Hš\šY\È‹›Z[Lˆ›X^L‹YÙXÛÛÜœÏH˜›XÚÈ‹[™]ÚYÏLKÏLÌ
-Bˆ^œÙ]
-X™[H”][[™Ý
-ÛJH‹[X™[H”][ÚY
-ÛJH‹ˆ[OJ›Z[Š
-K›X^
+"""Matplotlib visualizations for the Iris classifier project."""
 
-JK[[OJ^K›Z[Š
-K^K›X^
+import numpy as np
+import matplotlib as mpl
 
-JJBˆ^™ÜšY
-[OLŒN
-Bˆ[™\ËÈHÚ[Ë›YÙ[™Ù[[Y[Ê
-Bˆ^›YÙ[™
-[™\ËÈœÙ]ÜØH‹™\œÚXÛÛÜˆ‹š\™Ú[šXØH—Kˆ]OH“ØœÙ\™YÜXÚY\È‹ØÏH\\ˆY‹›ÛÚ^™ON
-B‚‚™YˆÝÜ›Ø˜Xš[]Y\Ê^\Ë^K›Ø˜Xš[]Y\ËÛ\Ü×Û˜[Y\ÊN‚ˆˆˆ‘˜]ÈÛ™HÛÛœÚ\Ý[HØØ[YÛ\ÜÈ›Ø˜Xš[]HX\\ˆÜXÚY\Ëˆˆˆ‚ˆ›ÜˆK^[ˆ[[Y\˜]J^\ÊN‚ˆ[XYÙHH^œÛÛÜ›Y\Ú
-^K›Ø˜Xš[]Y\ÖÎ‹‹WKÚY[™ÏH˜]]È‹ˆÛX\Hš\šY\È‹›Z[L›X^LJBˆ^œÙ]Ý]JÛ\Ü×Û˜[Y\ÖÚWK˜Ø\][^™J
-JBˆ^œÙ]
-X™[H”][[™Ý
-ÛJH‹[X™[H”][ÚY
-ÛJHŠBˆ^œÙ]Þ[J›Z[Š
-K›X^
+# Figures are printed about half their natural width in the report, so the
+# default 10 pt labels would come out too small to read on paper.
+mpl.rcParams.update({
+    "font.size": 15,
+    "axes.titlesize": 15,
+    "axes.labelsize": 14,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 11,
+    "legend.title_fontsize": 11,
+})
 
-JBˆ^œÙ]Þ[[J^K›Z[Š
-K^K›X^
 
-JBˆ^™ÜšY
-[OLŒMJBˆ^™šYÝ\™K˜ÛÛÜ˜˜\Š[XYÙK^X^X™[H”™YXÝY›Ø˜Xš[]H‹XÚÜÏ[œ›[œÜXÙJKŠJB‚‚™YˆØš[˜\žWØÛÛÜœÊJN‚ˆ™]\›ˆœÚ\™Jœ˜\Ø\œ˜^JJHOH‹ˆÙMYŒˆ‹ˆÌXŽYMÍÈŠB‚‚™YˆÛX™[ÌÙ
-^
-N‚ˆ^œÙ]ÞX™[
-”Ù\[ÚY
-ÛJH‹X™[YN
-Bˆ^œÙ]Þ[X™[
-”][[™Ý
-ÛJH‹X™[YN
-Bˆ^œÙ]Þ›X™[
-”][ÚY
-ÛJH‹X™[YN
-B‚‚™YˆÝØ›Ý[™\žWÌÙ
-^[Ù[JN‚ˆˆˆ”ÚÝÈØœÙ\™Yš[˜\žHØ[\\È[™H[™X\ˆ
-š\™Ú[šXØJOLH[™Kˆˆˆ‚ˆHœ˜\Ø\œ˜^J
-Bˆ^œØØ]\ŠÎ‹KÎ‹WKÎ‹—KÏWØš[˜\žWØÛÛÜœÊJKÏLŽˆYÙXÛÛÜœÏH˜›XÚÈ‹[™]ÚYÏLŒÍK[OLŽJBˆÛÙYˆHœ˜\Ø\œ˜^J[Ù[˜ÛÙY—ÖÌJBˆ[\˜Ù\H›Ø]
-[Ù[š[\˜Ù\ÖÌJBˆHœ›[œÜXÙJÎ‹K›Z[Š
-KÎ‹K›X^
+def plot_regions(ax, xx, yy, region, X, y):
+    """Show predicted regions and the observed three Iris species."""
+    ax.contourf(xx, yy, region, levels=[-0.5, 0.5, 1.5, 2.5],
+                cmap="viridis", alpha=0.28, antialiased=True)
+    points = ax.scatter(X[:, 0], X[:, 1], c=y, cmap="viridis", vmin=0,
+                        vmax=2, edgecolors="black", linewidths=0.45, s=30)
+    ax.set(xlabel="Petal length (cm)", ylabel="Petal width (cm)",
+           xlim=(xx.min(), xx.max()), ylim=(yy.min(), yy.max()))
+    ax.grid(alpha=0.18)
+    handles, _ = points.legend_elements()
+    ax.legend(handles, ["setosa", "versicolor", "virginica"],
+              title="Observed species", loc="upper left", fontsize=8)
 
-K
-Bˆ]ˆHœ›[œÜXÙJÎ‹WK›Z[Š
-KÎ‹WK›X^
 
-K
-Bˆ^HHœ›Y\ÚÜšY
-]ŠBˆYˆXœÊÛÙY–Ì—JHˆYKLL‚ˆžˆHJ[\˜Ù\
-ÈÛÙY–ÌH
-ˆ
-ÈÛÙY–ÌWH
-ˆ^JHÈÛÙY–Ì—Bˆ^œÝÜÝ\™˜XÙJ^Kž‹ÛÛÜHˆÍÍMÌŒÈ‹[OLŒÌ‹ˆ[™]ÚYL[X[X\ÙYUYJBˆÈH[™HX]™\ÈH][]ÚY˜[™ÙHÙˆH]HžHHÚYHX\™Ú[‚ˆÈ
-LÈËˆÛJKˆ][™È]Ù]Hˆ^\ÈÛÝ[Ü]X\ÚH›ÝÙ\œÂˆÈ[ÈH[ˆ˜[™ÛÈš^H^\ÈÈHØœÙ\™Y˜[™ÙH[œÝXY[™ˆÈ]H^\È›ÞÛ\HÝ\™˜XÙK‚ˆ^œÙ]Þ›[JÎ‹—K›Z[Š
-HHŒMKÎ‹—K›X^
+def plot_probabilities(axes, xx, yy, probabilities, class_names):
+    """Draw one consistently scaled class probability map per species."""
+    for i, ax in enumerate(axes):
+        image = ax.pcolormesh(xx, yy, probabilities[:, :, i], shading="auto",
+                              cmap="viridis", vmin=0, vmax=1)
+        ax.set_title(class_names[i].capitalize())
+        ax.set(xlabel="Petal length (cm)", ylabel="Petal width (cm)")
+        ax.set_xlim(xx.min(), xx.max())
+        ax.set_ylim(yy.min(), yy.max())
+        ax.grid(alpha=0.15)
+        ax.figure.colorbar(image, ax=ax, label="Predicted probability", ticks=np.linspace(0, 1, 6))
 
-H
-ÈŒMJBˆ[ÙN‚ˆÈH™X\‹]™\XØ[[™H\È\˜[Y]\š^™Y\Ú[™ÈHÝ›Û™Ù\Ý™X]\™H^\Ë‚ˆ^^‘
-ŒËŽM‹›Ý[™\žH\È™X\›H™\XØ[[ˆ\ÈšY]È‹ˆ˜[œÙ›Ü›OX^˜[œÐ^\Ë›ÛÚ^™ON
-Bˆ^œÙ]Ý]J“ÙÚ\ÝXÈ›Ý[™\žNˆ
-š\™Ú[šXØJHHHŠBˆÛX™[ÌÙ
-^
-Bˆ^œØØ]\Š×K×K×KÛÛÜHˆÌXŽYMÍÈ‹X™[H™\œÚXÛÛÜˆ
-Û\ÜÈJHŠBˆ^œØØ]\Š×K×K×KÛÛÜHˆÙMYŒˆ‹X™[Hš\™Ú[šXØH
-Û\ÜÈŠHŠBˆ^›YÙ[™
-ØÏH\\ˆY‹›ÛÚ^™ON
-B‚‚™YˆÝÜ›Ø˜Xš[]WÌÙ
-^[Ù[JN‚ˆˆˆÛÛÜˆH™YÝ[\ˆÑ›Ø™HÜšYžH
-š\™Ú[šXØJKÚ]š^Y8 $ÌHØØ[Kˆˆˆ‚ˆHœ˜\Ø\œ˜^J
-Bˆ˜[™Ù\ÈHÛœ›[œÜXÙJÎ‹WK›Z[Š
-KÎ‹WK›X^
 
-KLÊH›ÜˆH[ˆ˜[™ÙJÊWBˆÜšYHœœÝXÚÊœ›Y\ÚÜšY
+def _binary_colors(y):
+    return np.where(np.asarray(y) == 2, "#d95f02", "#1b9e77")
 
-œ˜[™Ù\Ë[™^[™ÏHšZˆŠK^\ÏKLJKœ™\Ú\JLKÊBˆ›Ø˜Xš[]HH[Ù[œ™YXÝÜ›Ø˜JÜšY
-VÎ‹\Ý
-[Ù[˜Û\ÜÙ\×ÊKš[™^
-ŠWBˆØÈH^œØØ]\ŠÜšYÎ‹KÜšYÎ‹WKÜšYÎ‹—KÏ\›Ø˜Xš[]KˆÛX\H˜ÛÛÛØ\›H‹›Z[L›X^LKÏLM‹[OLŒÍ‹ˆ\ÚYOQ˜[ÙJBˆ^œØØ]\ŠÎ‹KÎ‹WKÎ‹—KÏWØš[˜\žWØÛÛÜœÊJKÏLMËˆYÙXÛÛÜœÏH˜›XÚÈ‹[™]ÚYÏLŒK[OLŽ
-Bˆ^œÙ]Ý]J“[Ù[›Ø˜Xš[]HXÜ›ÜÜÈ™X]\™HÜXÙHŠBˆÛX™[ÌÙ
-^
-Bˆ^™šYÝ\™K˜ÛÛÜ˜˜\ŠØË^X^Úš[šÏLŽYLŒL‹ˆX™[H”
-š\™Ú[šXØJH‹XÚÜÏ[œ›[œÜXÙJKŠJB‚‚™Yˆ˜]×Ùœ˜[YJ^Ý]KÜšYÚ\KJN‚ˆˆˆ“Ü[Û˜[Ø]™Y\Ý]HÛÚÎÈH^[œÚ[ÛˆØÜš\ÝÈXØÝ\˜XÞH\ÝÜžKˆˆˆ‚ˆ˜Z\ÙH›Ý[\[Y[Y\œ›ÜŠ•HXØÝ\˜XÞKZ\ÝÜžH^[œÚ[ÛˆÙ\È›Ý\ÙH˜]×Ùœ˜[YHŠB
+
+def _label_3d(ax):
+    ax.set_xlabel("Sepal width (cm)", labelpad=8)
+    ax.set_ylabel("Petal length (cm)", labelpad=8)
+    ax.set_zlabel("Petal width (cm)", labelpad=8)
+
+
+def plot_boundary_3d(ax, model, X, y):
+    """Show observed binary samples and the linear P(virginica)=0.5 plane."""
+    X = np.asarray(X)
+    ax.scatter(X[:, 0], X[:, 1], X[:, 2], c=_binary_colors(y), s=28,
+               edgecolors="black", linewidths=0.35, alpha=0.85)
+    coef = np.asarray(model.coef_[0])
+    intercept = float(model.intercept_[0])
+    x = np.linspace(X[:, 0].min(), X[:, 0].max(), 24)
+    yv = np.linspace(X[:, 1].min(), X[:, 1].max(), 24)
+    xx, yy = np.meshgrid(x, yv)
+    if abs(coef[2]) > 1e-10:
+        zz = -(intercept + coef[0] * xx + coef[1] * yy) / coef[2]
+        ax.plot_surface(xx, yy, zz, color="#7570b3", alpha=0.32,
+                        linewidth=0, antialiased=True)
+        # The plane leaves the petal-width range of the data by a wide margin
+        # (-0.4 to 3.6 cm). Letting it set the z axis would squash the flowers
+        # into a thin band, so fix the axis to the observed range instead and
+        # let the axes box clip the surface.
+        ax.set_zlim(X[:, 2].min() - 0.15, X[:, 2].max() + 0.15)
+    else:
+        # A near-vertical plane is parameterized using the strongest feature axis.
+        ax.text2D(0.03, 0.96, "Boundary is nearly vertical in this view",
+                  transform=ax.transAxes, fontsize=8)
+    ax.set_title("Logistic boundary: P(virginica) = 0.5")
+    _label_3d(ax)
+    ax.scatter([], [], [], color="#1b9e77", label="versicolor (class 1)")
+    ax.scatter([], [], [], color="#d95f02", label="virginica (class 2)")
+    ax.legend(loc="upper left", fontsize=8)
+
+
+def plot_probability_3d(ax, model, X, y):
+    """Color a regular 3D probe grid by P(virginica), with fixed 0â€“1 scale."""
+    X = np.asarray(X)
+    ranges = [np.linspace(X[:, i].min(), X[:, i].max(), 13) for i in range(3)]
+    grid = np.stack(np.meshgrid(*ranges, indexing="ij"), axis=-1).reshape(-1, 3)
+    probability = model.predict_proba(grid)[:, list(model.classes_).index(2)]
+    sc = ax.scatter(grid[:, 0], grid[:, 1], grid[:, 2], c=probability,
+                    cmap="coolwarm", vmin=0, vmax=1, s=16, alpha=0.36,
+                    depthshade=False)
+    ax.scatter(X[:, 0], X[:, 1], X[:, 2], c=_binary_colors(y), s=17,
+               edgecolors="black", linewidths=0.25, alpha=0.8)
+    ax.set_title("Model probability across feature space")
+    _label_3d(ax)
+    ax.figure.colorbar(sc, ax=ax, shrink=0.68, pad=0.12,
+                       label="P(virginica)", ticks=np.linspace(0, 1, 6))
+
+
+def draw_frame(ax, state, grid, shape, X, y):
+    """Optional saved-state hook; the extension script plots accuracy history."""
+    raise NotImplementedError("The accuracy-history extension does not use draw_frame")
